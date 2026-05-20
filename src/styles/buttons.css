@@ -1,0 +1,329 @@
+/* Botones = piedras irregulares (polígonos distorsionados, global) */
+
+.btn,
+.btn-submit,
+.header .navbar .list .link--cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  isolation: isolate;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: var(--shape-btn-a);
+  clip-path: var(--clip-btn-a);
+  box-shadow:
+    inset 0 -7px 0 rgba(0, 0, 0, 0.22),
+    inset 3px 2px 0 rgba(255, 255, 255, 0.14),
+    inset -2px -1px 0 rgba(0, 0, 0, 0.08),
+    0 11px 24px rgba(0, 0, 0, 0.16);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Textura y facetas de roca */
+.btn::before,
+.btn-submit::before,
+.header .navbar .list .link--cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  clip-path: inherit;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.16) 0%, transparent 36%),
+    linear-gradient(312deg, rgba(0, 0, 0, 0.12) 0%, transparent 42%),
+    radial-gradient(ellipse 55% 40% at 72% 28%, rgba(255, 255, 255, 0.1), transparent 70%);
+  opacity: 0.9;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  min-width: 10rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.btn--lg {
+  padding: 1rem 2rem;
+  font-size: 0.8rem;
+  min-width: 12rem;
+}
+
+.btn--primary {
+  background-color: var(--color-hold);
+  color: var(--color-secondary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-hold-dark);
+  color: var(--color-light);
+}
+
+.btn--secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-light);
+  backdrop-filter: blur(6px);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: var(--color-light);
+}
+
+.btn--outline {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-primary-dark);
+  box-shadow:
+    inset 0 -5px 0 rgba(0, 0, 0, 0.14),
+    inset 2px 1px 0 rgba(255, 255, 255, 0.45),
+    inset -1px 0 0 rgba(0, 0, 0, 0.06),
+    0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
+/* Una forma distinta por variante — inclinación en reposo */
+.btn--rock-a,
+.btn--primary:not([class*='btn--rock-']) {
+  border-radius: var(--shape-btn-a);
+  clip-path: var(--clip-btn-a);
+  transform: rotate(-1.35deg);
+}
+
+.btn--rock-b,
+.btn--outline:not([class*='btn--rock-']) {
+  border-radius: var(--shape-btn-b);
+  clip-path: var(--clip-btn-b);
+  transform: rotate(1.15deg);
+}
+
+.btn--rock-c {
+  border-radius: var(--shape-btn-c);
+  clip-path: var(--clip-btn-c);
+  transform: rotate(-0.85deg);
+}
+
+.btn--rock-d {
+  border-radius: var(--shape-btn-d);
+  clip-path: var(--clip-btn-d);
+  transform: rotate(1.4deg);
+}
+
+.btn--rock-e {
+  border-radius: var(--shape-btn-e);
+  clip-path: var(--clip-btn-e);
+  transform: rotate(-1.05deg);
+}
+
+.btn--rock-f,
+.btn--secondary:not([class*='btn--rock-']) {
+  border-radius: var(--shape-btn-f);
+  clip-path: var(--clip-btn-f);
+  transform: rotate(0.95deg);
+}
+
+.btn--rock-g {
+  border-radius: var(--shape-btn-g);
+  clip-path: var(--clip-btn-g);
+  transform: rotate(-1.25deg);
+}
+
+.btn--rock-h {
+  border-radius: var(--shape-btn-h);
+  clip-path: var(--clip-btn-h);
+  transform: rotate(0.8deg);
+}
+
+.btn--hold-a { border-radius: var(--shape-btn-a); clip-path: var(--clip-btn-a); transform: rotate(-1.35deg); }
+.btn--hold-b { border-radius: var(--shape-btn-b); clip-path: var(--clip-btn-b); transform: rotate(1.15deg); }
+.btn--hold-c { border-radius: var(--shape-btn-c); clip-path: var(--clip-btn-c); transform: rotate(-0.85deg); }
+.btn--hold-d { border-radius: var(--shape-btn-d); clip-path: var(--clip-btn-d); transform: rotate(1.4deg); }
+.btn--hold-e { border-radius: var(--shape-btn-e); clip-path: var(--clip-btn-e); transform: rotate(-1.05deg); }
+.btn--hold-f { border-radius: var(--shape-btn-f); clip-path: var(--clip-btn-f); transform: rotate(0.95deg); }
+.btn--hold-g { border-radius: var(--shape-btn-g); clip-path: var(--clip-btn-g); transform: rotate(-1.25deg); }
+.btn--hold-h { border-radius: var(--shape-btn-h); clip-path: var(--clip-btn-h); transform: rotate(0.8deg); }
+
+.btn:hover,
+.btn-submit:hover:not(:disabled),
+.header .navbar .list .link--cta:hover {
+  transform: translateY(-4px) scale(1.04) rotate(0.35deg);
+  box-shadow:
+    inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+    inset 3px 2px 0 rgba(255, 255, 255, 0.16),
+    0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.btn--rock-a:hover,
+.btn--hold-a:hover { transform: translateY(-4px) scale(1.04) rotate(-0.6deg); }
+.btn--rock-b:hover,
+.btn--hold-b:hover { transform: translateY(-4px) scale(1.04) rotate(1.5deg); }
+.btn--rock-c:hover,
+.btn--hold-c:hover { transform: translateY(-4px) scale(1.04) rotate(-0.4deg); }
+.btn--rock-d:hover,
+.btn--hold-d:hover { transform: translateY(-4px) scale(1.04) rotate(1.75deg); }
+.btn--rock-e:hover,
+.btn--hold-e:hover { transform: translateY(-4px) scale(1.04) rotate(-0.5deg); }
+.btn--rock-f:hover,
+.btn--hold-f:hover { transform: translateY(-4px) scale(1.04) rotate(1.2deg); }
+.btn--rock-g:hover,
+.btn--hold-g:hover { transform: translateY(-4px) scale(1.04) rotate(-0.7deg); }
+.btn--rock-h:hover,
+.btn--hold-h:hover { transform: translateY(-4px) scale(1.04) rotate(1.1deg); }
+
+.header .navbar .list .link--cta {
+  padding: 0.55rem 1.15rem;
+  min-width: auto;
+  background-color: var(--color-hold);
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+  opacity: 1;
+  border-radius: var(--shape-btn-d);
+  clip-path: var(--clip-btn-d);
+  transform: rotate(1.25deg);
+}
+
+.header .navbar .list .link--cta:hover {
+  background-color: var(--color-hold-dark);
+  color: var(--color-light);
+  transform: translateY(-4px) scale(1.04) rotate(1.6deg);
+}
+
+.header .navbar .list .link.active {
+  box-shadow: inset 0 -4px 0 var(--color-primary);
+}
+
+.booking-section .btn-submit {
+  padding: 0.9rem 1.75rem;
+  background: var(--color-hold);
+  color: var(--color-dark);
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: var(--shape-btn-a);
+  clip-path: var(--clip-btn-a);
+  transform: rotate(-1.1deg);
+}
+
+.booking-section .btn-submit.secondary {
+  background: var(--color-secondary);
+  color: var(--color-light);
+  border-radius: var(--shape-btn-c);
+  clip-path: var(--clip-btn-c);
+  transform: rotate(0.9deg);
+}
+
+.booking-section .btn-submit.danger {
+  background: var(--color-error);
+  color: var(--color-light);
+  border-radius: var(--shape-btn-g);
+  clip-path: var(--clip-btn-g);
+  transform: rotate(-1.3deg);
+}
+
+.booking-section .btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.booking-section .btn-submit:disabled::before {
+  opacity: 0;
+}
+
+.slot-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: var(--padding-medium);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  font-size: var(--font-size-small);
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+  min-width: 0;
+  isolation: isolate;
+  border-radius: var(--shape-btn-a);
+  clip-path: var(--clip-btn-sm-a);
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.12),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 14px rgba(0, 0, 0, 0.08);
+  transform: rotate(-0.6deg);
+}
+
+.slot-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: inherit;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.12) 0%, transparent 45%);
+}
+
+.slot-btn:nth-child(3n + 2) {
+  clip-path: var(--clip-btn-sm-b);
+  border-radius: var(--shape-btn-b);
+  transform: rotate(0.85deg);
+}
+
+.slot-btn:nth-child(3n) {
+  clip-path: var(--clip-btn-sm-c);
+  border-radius: var(--shape-btn-c);
+  transform: rotate(-0.95deg);
+}
+
+.slot-btn:hover:not(:disabled) {
+  border: none;
+  background: var(--color-surface);
+  transform: translateY(-2px) scale(1.02) rotate(0.25deg);
+}
+
+.slot-btn.selected {
+  background: var(--color-primary);
+  color: var(--color-light);
+  clip-path: var(--clip-btn-sm-b);
+  transform: rotate(0.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn--rock-a,
+  .btn--rock-b,
+  .btn--rock-c,
+  .btn--rock-d,
+  .btn--rock-e,
+  .btn--rock-f,
+  .btn--rock-g,
+  .btn--rock-h,
+  .btn-submit,
+  .booking-section .btn-submit,
+  .header .navbar .list .link--cta,
+  .slot-btn {
+    transform: none;
+  }
+
+  .btn:hover,
+  .btn-submit:hover:not(:disabled),
+  .header .navbar .list .link--cta:hover,
+  .slot-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}

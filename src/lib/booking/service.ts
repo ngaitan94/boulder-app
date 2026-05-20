@@ -1,0 +1,285 @@
+import { randomBytes, randomUUID } from 'node:crypto';
+import { getSql } from './db';
+import type { Activity, Booking, TimeSlot } from './types';
+import { createBookingSchema } from './validators';
+
+export class BookingError extends Error {
+  constructor(
+    message: string,
+    public code: 'NO_CAPACITY' | 'SLOT_NOT_FOUND' | 'VALIDATION' | 'NOT_FOUND',
+  ) {
+    super(message);
+    this.name = 'BookingError';
+  }
+}
+
+function mapActivity(row: Record<string, unknown>): Activity {
+  return {
+    ...(row as Activity),
+    active: row.active ? 1 : 0,
+  };
+}
+
+function mapSlot(row: Record<string, unknown>): TimeSlot {
+  return {
+    ...(row as TimeSlot),
+    starts_at:
+      row.starts_at instanceof Date
+        ? row.starts_at.toISOString()
+        : String(row.starts_at),
+    active: row.active ? 1 : 0,
+  };
+}
+
+function mapBooking(row: Record<string, unknown>): Booking {
+  return {
+    ...(row as Booking),
+    consent_accepted: row.consent_accepted ? 1 : 0,
+    created_at:
+      row.created_at instanceof Date
+        ? row.created_at.toISOString()
+        : String(row.created_at),
+    cancelled_at:
+      row.cancelled_at == null
+        ? null
+        : row.cancelled_at instanceof Date
+          ? row.cancelled_at.toISOString()
+          : String(row.cancelled_at),
+  };
+}
+
+function mapParticipant(row: Record<string, unknown>) {
+  return {
+    ...row,
+    birth_date: row.birth_date == null ? null : String(row.birth_date).slice(0, 10),
+    is_minor: row.is_minor ? 1 : 0,
+  };
+}
+
+export async function listActivities(activeOnly = true): Promise<Activity[]> {
+  const sql = getSql();
+  const rows = activeOnly
+    ? await sql`SELECT * FROM activities WHERE active = true ORDER BY name`
+    : await sql`SELECT * FROM activities ORDER BY name`;
+  return rows.map((r) => mapActivity(r as Record<string, unknown>));
+}
+
+export async function getActivity(id: string): Promise<Activity | undefined> {
+  const sql = getSql();
+  const rows = await sql`SELECT * FROM activities WHERE id = ${id}`;
+  const row = rows[0];
+  return row ? mapActivity(row as Record<string, unknown>) : undefined;
+}
+
+export async function listAvailableSlots(
+  activityId: string,
+  date?: string,
+): Promise<TimeSlot[]> {
+  const sql = getSql();
+  const rows = date
+    ? await sql`
+        SELECT s.*, a.name as activity_name
+        FROM time_slots s
+        JOIN activities a ON a.id = s.activity_id
+        WHERE s.activity_id = ${activityId}
+          AND s.active = true
+          AND s.capacity_remaining > 0
+          AND s.starts_at > NOW()
+          AND s.starts_at::date = ${date}::date
+        ORDER BY s.starts_at
+      `
+    : await sql`
+        SELECT s.*, a.name as activity_name
+        FROM time_slots s
+        JOIN activities a ON a.id = s.activity_id
+        WHERE s.activity_id = ${activityId}
+          AND s.active = true
+          AND s.capacity_remaining > 0
+          AND s.starts_at > NOW()
+        ORDER BY s.starts_at
+      `;
+  return rows.map((r) => mapSlot(r as Record<string, unknown>));
+}
+
+function ageFromBirthDate(birthDate: string): number {
+  const born = new Date(birthDate);
+  const today = new Date();
+  let age = today.getFullYear() - born.getFullYear();
+  const m = today.getMonth() - born.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < born.getDate())) age--;
+  return age;
+}
+
+export async function createBooking(
+  input: unknown,
+): Promise<{ booking: Booking; accessToken: string }> {
+  const parsed = createBookingSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new BookingError(parsed.error.errors.map((e) => e.message).join('; '), 'VALIDATION');
+  }
+  const data = parsed.data;
+  const sql = getSql();
+
+  const slotRows = await sql`
+    SELECT activity_id FROM time_slots WHERE id = ${data.time_slot_id}
+  `;
+  const slotRow = slotRows[0] as { activity_id: string } | undefined;
+  if (!slotRow) throw new BookingError('Franja no encontrada', 'SLOT_NOT_FOUND');
+  const activity = await getActivity(slotRow.activity_id);
+  if (!activity) throw new BookingError('Actividad no encontrada', 'SLOT_NOT_FOUND');
+
+  for (const p of data.participants) {
+    if (p.birth_date && activity.min_age != null) {
+      const age = ageFromBirthDate(p.birth_date);
+      if (age < activity.min_age) {
+        throw new BookingError(`Edad mínima: ${activity.min_age} años`, 'VALIDATION');
+      }
+    }
+    if (p.birth_date && activity.max_age != null) {
+      const age = ageFromBirthDate(p.birth_date);
+      if (age > activity.max_age) {
+        throw new BookingError(`Edad máxima: ${activity.max_age} años`, 'VALIDATION');
+      }
+    }
+  }
+
+  const accessToken = randomBytes(24).toString('hex');
+  const bookingId = randomUUID();
+  const now = new Date().toISOString();
+
+  try {
+    await sql.begin(async (tx) => {
+      const slots = await tx`
+        SELECT * FROM time_slots WHERE id = ${data.time_slot_id} AND active = true
+      `;
+      if (!slots[0]) throw new BookingError('Franja no disponible', 'SLOT_NOT_FOUND');
+
+      const updated = await tx`
+        UPDATE time_slots
+        SET capacity_remaining = capacity_remaining - 1
+        WHERE id = ${data.time_slot_id} AND capacity_remaining > 0
+        RETURNING id
+      `;
+      if (updated.length === 0) throw new BookingError('Cupo agotado', 'NO_CAPACITY');
+
+      await tx`
+        INSERT INTO bookings (
+          id, time_slot_id, status, booking_type, contact_name, contact_email, contact_phone,
+          guardian_name, guardian_email, consent_accepted, access_token, created_at
+        )
+        VALUES (
+          ${bookingId},
+          ${data.time_slot_id},
+          'confirmed',
+          ${data.booking_type},
+          ${data.contact_name},
+          ${data.contact_email},
+          ${data.contact_phone ?? null},
+          ${data.guardian_name ?? null},
+          ${data.guardian_email ?? null},
+          true,
+          ${accessToken},
+          ${now}::timestamptz
+        )
+      `;
+
+      for (const p of data.participants) {
+        await tx`
+          INSERT INTO participants (id, booking_id, full_name, birth_date, is_minor)
+          VALUES (
+            ${randomUUID()},
+            ${bookingId},
+            ${p.full_name},
+            ${p.birth_date ?? null},
+            ${p.is_minor}
+          )
+        `;
+      }
+    });
+  } catch (e) {
+    if (e instanceof BookingError) throw e;
+    throw e;
+  }
+
+  const rows = await sql`SELECT * FROM bookings WHERE id = ${bookingId}`;
+  const booking = mapBooking(rows[0] as Record<string, unknown>);
+  return { booking, accessToken };
+}
+
+export async function getBookingByToken(token: string) {
+  const sql = getSql();
+  const bookingRows = await sql`SELECT * FROM bookings WHERE access_token = ${token}`;
+  const bookingRow = bookingRows[0];
+  if (!bookingRow) return null;
+  const booking = mapBooking(bookingRow as Record<string, unknown>);
+
+  const slotRows = await sql`
+    SELECT s.*, a.name as activity_name, a.duration_minutes
+    FROM time_slots s
+    JOIN activities a ON a.id = s.activity_id
+    WHERE s.id = ${booking.time_slot_id}
+  `;
+  const slot = slotRows[0]
+    ? {
+        ...mapSlot(slotRows[0] as Record<string, unknown>),
+        duration_minutes: (slotRows[0] as { duration_minutes: number }).duration_minutes,
+      }
+    : null;
+
+  const participants = await sql`
+    SELECT * FROM participants WHERE booking_id = ${booking.id}
+  `;
+
+  return {
+    booking,
+    slot,
+    participants: participants.map((p) => mapParticipant(p as Record<string, unknown>)),
+  };
+}
+
+export async function cancelBooking(token: string, by: 'user' | 'admin') {
+  const sql = getSql();
+  const rows = await sql`
+    SELECT * FROM bookings WHERE access_token = ${token} AND status = 'confirmed'
+  `;
+  const row = rows[0];
+  if (!row) throw new BookingError('Reserva no encontrada', 'NOT_FOUND');
+  const booking = mapBooking(row as Record<string, unknown>);
+  const status = by === 'admin' ? 'cancelled_by_admin' : 'cancelled_by_user';
+
+  await sql.begin(async (tx) => {
+    await tx`
+      UPDATE bookings
+      SET status = ${status}, cancelled_at = ${new Date().toISOString()}::timestamptz
+      WHERE id = ${booking.id}
+    `;
+    await tx`
+      UPDATE time_slots
+      SET capacity_remaining = capacity_remaining + 1
+      WHERE id = ${booking.time_slot_id}
+    `;
+  });
+}
+
+export async function listBookingsForDate(date: string) {
+  const sql = getSql();
+  const rows = await sql`
+    SELECT b.*, s.starts_at, a.name as activity_name
+    FROM bookings b
+    JOIN time_slots s ON s.id = b.time_slot_id
+    JOIN activities a ON a.id = s.activity_id
+    WHERE s.starts_at::date = ${date}::date
+    ORDER BY s.starts_at, b.created_at
+  `;
+  return rows.map((r) => {
+    const row = r as Record<string, unknown>;
+    return {
+      ...mapBooking(row),
+      starts_at:
+        row.starts_at instanceof Date
+          ? row.starts_at.toISOString()
+          : String(row.starts_at),
+      activity_name: row.activity_name as string,
+    };
+  });
+}

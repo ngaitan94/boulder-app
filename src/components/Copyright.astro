@@ -1,0 +1,25 @@
+---
+import { site } from '@/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<section class="copyright">
+    <div class="wrapper main-wrapper">
+        <p>© {year} {site.name}. Todos los derechos reservados.</p>
+    </div>
+</section>
+
+<style>
+    .copyright {
+        width: 100%;
+        padding: 1rem 0;
+        background-color: var(--color-dark);
+        color: var(--color-light);
+    }
+    .copyright .wrapper {
+        text-align: center;
+        font-size: 0.8rem;
+        opacity: 0.85;
+    }
+</style>

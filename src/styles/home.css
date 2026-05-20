@@ -1,0 +1,582 @@
+/* Inicio — contenido entre hero y footer (misma base que booking-page) */
+
+/* Marquee de servicios bajo el hero */
+.services-marquee {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(-2.5rem, -5vw, -1.5rem);
+  background: var(--color-secondary);
+  border-block: var(--border-width) solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.services-marquee__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.services-marquee__track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0.85rem 0;
+  list-style: none;
+  animation: services-marquee-ltr 36s linear infinite;
+}
+
+.services-marquee__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.services-marquee__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.services-marquee__item[data-tape='green'] .services-marquee__dot {
+  background: var(--color-success);
+}
+
+.services-marquee__item[data-tape='blue'] .services-marquee__dot {
+  background: var(--color-tape-blue);
+}
+
+.services-marquee__item[data-tape='red'] .services-marquee__dot {
+  background: var(--color-accent-red);
+}
+
+.services-marquee__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-light);
+}
+
+.services-marquee__sep {
+  opacity: 0.45;
+  color: var(--color-primary-light);
+}
+
+.services-marquee__highlight {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@keyframes services-marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: var(--max-width, 72rem);
+    margin-inline: auto;
+    padding-inline: var(--padding-medium);
+    gap: var(--gap-medium) var(--gap-large);
+  }
+
+  .services-marquee__viewport {
+    mask-image: none;
+  }
+
+  .services-marquee__item[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+.home-content {
+  background:
+    linear-gradient(180deg, var(--color-background) 0%, var(--color-surface) 120px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%231a1612' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M0 60 Q50 40 100 60 T200 60'/%3E%3Cpath d='M0 120 Q60 100 120 120 T200 120'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 200px 200px;
+}
+
+.home-band {
+  padding: var(--padding-section);
+}
+
+.home-band--services {
+  margin-top: -1px;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.home-band--sessions {
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.home-services .feature-card__body .btn {
+  margin-top: var(--gap-small);
+  align-self: flex-start;
+}
+
+.home-service-highlight {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+/* Cabeceras de sección (como booking-page-header) */
+.home-head {
+  max-width: 36rem;
+  margin-bottom: var(--gap-xlarge);
+}
+
+.home-head .grade-badge {
+  margin-bottom: var(--gap-medium);
+}
+
+.home-head h2 {
+  margin-bottom: var(--gap-small);
+  color: var(--color-secondary);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.home-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-head--center .page-intro {
+  margin-inline: auto;
+}
+
+/* Sesiones — reutiliza .feature-grid / .feature-card de ui.css */
+.home-sessions.feature-grid {
+  margin-top: 0;
+}
+
+.home-sessions .feature-card__body .btn {
+  margin-top: var(--gap-small);
+  align-self: flex-start;
+}
+
+.home-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.25rem 0.6rem;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-radius: var(--border-radius-pill);
+}
+
+.home-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.home-pill {
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background: var(--color-chalk);
+  border-radius: var(--border-radius-pill);
+}
+
+.home-pill--accent {
+  color: var(--color-secondary);
+  background: var(--color-primary-light);
+}
+
+/* Campus */
+.home-band--campus {
+  background: var(--color-surface-elevated);
+  border-block: var(--border-width) solid rgba(0, 0, 0, 0.06);
+}
+
+.home-campus {
+  display: grid;
+  gap: var(--gap-xlarge);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .home-campus {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: var(--gap-large);
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-width) solid rgba(0, 0, 0, 0.08);
+}
+
+@media (min-width: 520px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .home-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--gap-medium) 0;
+  padding-left: 0.65rem;
+  border-left: 4px solid var(--color-primary);
+}
+
+@media (min-width: 520px) {
+  .home-stats__item {
+    padding: var(--gap-medium) var(--gap-medium) var(--gap-medium) 0.75rem;
+    border-left: none;
+    border-top: 4px solid var(--color-primary);
+    padding-top: var(--gap-medium);
+  }
+
+  .home-stats__item--1 {
+    border-top-color: var(--color-primary);
+  }
+
+  .home-stats__item--2 {
+    border-top-color: var(--color-success);
+  }
+
+  .home-stats__item--3 {
+    border-top-color: var(--color-accent-gold);
+  }
+
+  .home-stats__item--4 {
+    border-top-color: var(--color-accent-red);
+  }
+}
+
+.home-stats__item strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  color: var(--color-secondary);
+}
+
+.home-stats__item span {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.home-campus__visual {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-campus__layout--desktop {
+  display: none;
+  flex-direction: column;
+  gap: var(--gap-medium);
+}
+
+.home-campus__layout--carousel {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .home-campus__layout--desktop {
+    display: flex;
+  }
+
+  .home-campus__layout--carousel {
+    display: none;
+  }
+}
+
+/* Swiper — carrusel móvil del campus */
+.home-campus-swiper {
+  padding-bottom: 2.25rem;
+}
+
+.home-campus-swiper__slide {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  height: 100%;
+}
+
+.home-campus-swiper__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-campus-swiper__pagination {
+  bottom: 0 !important;
+}
+
+.home-campus-swiper__pagination .swiper-pagination-bullet {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-light-grey);
+  opacity: 1;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.home-campus-swiper__pagination .swiper-pagination-bullet-active {
+  background: var(--color-primary);
+  transform: scale(1.2);
+}
+
+.home-campus__hero {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+}
+
+.home-campus__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-campus__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-medium);
+}
+
+.home-campus__thumbs .photo-frame {
+  aspect-ratio: 4 / 3;
+  margin: 0;
+}
+
+.home-campus__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Flujo reserva — inspirado en .booking-progress */
+.home-flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-medium);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: flow;
+}
+
+@media (min-width: 768px) {
+  .home-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-large);
+  }
+}
+
+.home-flow__step {
+  position: relative;
+  padding: var(--padding-large);
+  padding-top: calc(var(--padding-large) + 2.5rem);
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-organic-md);
+  box-shadow: var(--shadow-soft-sm);
+  text-align: center;
+}
+
+.home-flow__num {
+  position: absolute;
+  top: var(--padding-medium);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-light);
+  background: var(--color-secondary);
+  border-radius: var(--border-radius);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.home-flow__step:nth-child(2) .home-flow__num {
+  background: var(--color-success);
+}
+
+.home-flow__step:nth-child(3) .home-flow__num {
+  background: var(--color-hold);
+  color: var(--color-secondary);
+}
+
+.home-flow__step h3 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-large);
+  color: var(--color-secondary);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.home-flow__step p {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Visita — tarjeta booking */
+.home-band--visit {
+  padding-top: 0;
+}
+
+.home-visit-card {
+  margin-bottom: 0;
+}
+
+.home-visit-card__head {
+  margin-bottom: var(--gap-large);
+}
+
+.home-visit-card__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin: var(--gap-small) 0 0;
+  padding: 0;
+  border: none;
+}
+
+.home-visit-grid {
+  display: grid;
+  gap: var(--gap-large);
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .home-visit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-medium);
+  }
+}
+
+.home-visit-grid > div {
+  margin: 0;
+}
+
+.home-visit-grid dt {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.home-visit-grid dd {
+  margin: 0;
+  font-size: var(--font-size-medium);
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.home-visit-grid a {
+  color: var(--color-success);
+  text-decoration: none;
+}
+
+.home-visit-grid a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-visit-card__note {
+  margin: var(--gap-large) 0 0;
+  padding-top: var(--gap-medium);
+  border-top: 1px solid var(--color-light-grey);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* CTA */
+.home-band--cta {
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.home-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--gap-medium);
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.home-cta h2 {
+  color: var(--color-secondary);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.home-cta .page-intro {
+  margin-inline: auto;
+}
+
+.home-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap-medium);
+  margin-top: var(--gap-small);
+}
+
+@media (max-width: 480px) {
+  .home-cta__actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

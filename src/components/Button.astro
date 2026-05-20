@@ -1,0 +1,35 @@
+---
+interface Props {
+    href?: string;
+    clase?: string;
+    variant?: 'primary' | 'secondary' | 'outline';
+    size?: 'md' | 'lg';
+    /** Forma de roca; si no se indica, se asigna por variante */
+    hold?: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h';
+    rock?: 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h';
+}
+
+const { href = '#', clase = '', variant = 'primary', size = 'md', hold, rock }: Props = Astro.props;
+
+const rockByVariant = {
+    primary: 'a',
+    secondary: 'f',
+    outline: 'e',
+} as const;
+
+const rockShape = rock ?? hold ?? rockByVariant[variant];
+---
+
+<a
+    href={href}
+    class:list={[
+        'btn',
+        `btn--${variant}`,
+        `btn--${size}`,
+        `btn--rock`,
+        `btn--rock-${rockShape}`,
+        clase,
+    ]}
+>
+    <slot />
+</a>

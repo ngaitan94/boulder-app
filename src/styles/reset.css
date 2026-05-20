@@ -1,0 +1,420 @@
+/***
+		The new CSS reset - version 1.6.0 (last updated 29.4.2022)
+		GitHub page: https://github.com/elad2412/the-new-css-reset
+	***/
+	
+	/*
+		Remove all the styles of the "User-Agent-Stylesheet", except for the 'display' property
+		- The "symbol *" part is to solve Firefox SVG sprite bug
+	 */
+	 *:where(:not(html, iframe, canvas, img, svg, video):not(svg *, symbol *)) {
+		all: unset;
+		display: revert;
+	}
+	
+	/* Preferred box-sizing value */
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+	
+	/* Reapply the pointer cursor for anchor tags */
+	a, button {
+		cursor: revert;
+	}
+	
+	/* Remove list styles (bullets/numbers) */
+	ol, ul, menu {
+		list-style: none;
+	}
+	
+	/* For images to not be able to exceed their container */
+	img, svg {
+		max-width: 100%;
+		display: block;
+	}
+	
+	/* removes spacing between cells in tables */
+	table {
+		border-collapse: collapse;
+	}
+	
+	/* revert the 'white-space' property for textarea elements on Safari */
+	textarea {
+		white-space: revert;
+	}
+	
+	/* minimum style to allow to style meter element */
+	meter {
+		-webkit-appearance: revert;
+		appearance: revert;
+	}
+	
+	/* reset default text opacity of input placeholder */
+	::placeholder {
+		color: unset;
+	}
+	
+	/* fix the feature of 'hidden' attribute.
+	   display:revert; revert to element instead of attribute */
+	:where([hidden]) {
+		display: none;
+	}
+	
+	/* revert for bug in Chromium browsers
+	   - fix for the content editable attribute will work properly. */
+	:where([contenteditable]) {
+		-moz-user-modify: read-write;
+		-webkit-user-modify: read-write;
+		overflow-wrap: break-word;
+		-webkit-line-break: after-white-space;
+		line-break: after-white-space;
+	}
+	
+	/* apply back the draggable feature - exist only in Chromium and Safari */
+	:where([draggable="true"]) {
+		-webkit-user-drag: element;
+	}
+
+	/* Headings y párrafos: heredar tamaño y peso, sin márgenes por defecto */
+	h1, h2, h3, h4, h5, h6 {
+		font-size: inherit;
+		font-weight: inherit;
+		margin: 0;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	/* Pre y código */
+	pre {
+		font-family: ui-monospace, monospace;
+		font-size: 1em;
+		overflow: auto;
+	}
+
+	code, kbd, samp {
+		font-family: ui-monospace, monospace;
+		font-size: 1em;
+	}
+
+	/* Línea horizontal */
+	hr {
+		height: 0;
+		border: none;
+		border-top: 1px solid currentColor;
+		margin: 1em 0;
+	}
+
+	/* Abreviaturas con título */
+	abbr[title] {
+		text-decoration: underline dotted;
+	}
+
+	/* Subíndice y superíndice sin romper line-height */
+	sub, sup {
+		line-height: 0;
+		position: relative;
+		vertical-align: baseline;
+	}
+
+	sub {
+		bottom: -0.25em;
+	}
+
+	sup {
+		top: -0.5em;
+	}
+
+	/* Herencia de fuente en controles de formulario */
+	button, input, select, textarea {
+		font: inherit;
+		color: inherit;
+		letter-spacing: inherit;
+	}
+
+	input, textarea, select {
+		border: none;
+		outline: none;
+	}
+
+	/* Progress (similar a meter) */
+	progress {
+		vertical-align: baseline;
+		-webkit-appearance: revert;
+		appearance: revert;
+	}
+
+	/* Select sin mayúsculas forzadas */
+	select {
+		text-transform: none;
+	}
+
+	/* Input search: quitar decoración de tipo "buscar" en algunos navegadores */
+	input[type="search"] {
+		-webkit-appearance: textfield;
+		appearance: textfield;
+	}
+
+	input[type="search"]::-webkit-search-decoration,
+	input[type="search"]::-webkit-search-cancel-button {
+		-webkit-appearance: none;
+		appearance: none;
+	}
+
+	/* Enlaces: heredar color y sin subrayado por defecto */
+	a {
+		color: inherit;
+		text-decoration: inherit;
+	}
+
+	/* Énfasis y negrita */
+	strong, b {
+		font-weight: bolder;
+	}
+
+	em, i {
+		font-style: italic;
+	}
+
+	small {
+		font-size: 80%;
+	}
+
+	/* Iframe sin borde */
+	iframe {
+		border: 0;
+	}
+
+	/* Figure sin margen */
+	figure {
+		margin: 0;
+	}
+
+	/* Fieldset y legend sin márgenes/padding por defecto */
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+
+	legend {
+		padding: 0;
+	}
+
+	.field-group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap-small);
+	}
+
+	.field-group label {
+		font-size: var(--font-size-small);
+		font-weight: var(--font-weight-bold);
+		color: var(--color-secondary);
+	}
+
+	.field-group input, .field-group textarea, .field-group select {
+		border: 1px solid var(--color-secondary);
+		padding: var(--padding-small);
+		border-radius: var(--border-radius-small);
+	}
+
+	.field-group button {
+		background-color: var(--color-primary);
+		color: var(--color-background);
+		padding: var(--padding-small);
+		border-radius: var(--border-radius-small);
+		cursor: pointer;
+	}
+
+	.field-group button:hover {
+		background-color: var(--color-primary-dark);
+	}
+
+	.field-group button:active {
+		background-color: var(--color-primary-light);
+	}
+
+	.field-group button:focus {
+		outline: 1px solid var(--color-primary);
+	}
+
+	.field-group button:disabled {
+		background-color: var(--color-secondary);
+	}
+
+	.field-group input[type="radio"] {
+		accent-color: var(--color-primary);
+		width: 1.1em;
+		height: 1.1em;
+		margin-right: var(--gap-xsmall);
+		cursor: pointer;
+		vertical-align: middle;
+		transition: box-shadow 0.2s;
+	}
+
+	.field-group input[type="radio"]:focus {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 3px var(--color-primary-light);
+	}
+
+	.field-group input[type="radio"]:disabled {
+		accent-color: var(--color-secondary);
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	.field-group input[type="checkbox"] {
+		accent-color: var(--color-primary);
+		width: 1.1em;
+		height: 1.1em;
+		margin-right: var(--gap-xsmall);
+		cursor: pointer;
+		vertical-align: middle;
+		transition: box-shadow 0.2s;
+	}
+
+	.field-group input[type="checkbox"]:focus {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 3px var(--color-primary-light);
+	}
+
+	.field-group input[type="checkbox"]:disabled {
+		accent-color: var(--color-secondary);
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	.field-group select {
+		border: 1px solid var(--color-secondary);
+		padding: var(--padding-small);
+		border-radius: var(--border-radius-small);
+		cursor: pointer;
+	}
+
+	.field-group select:focus {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 3px var(--color-primary-light);
+	}
+
+	.field-group select:disabled {
+		accent-color: var(--color-secondary);
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	.field-group textarea {
+		border: 1px solid var(--color-secondary);
+		padding: var(--padding-small);
+		border-radius: var(--border-radius-small);
+		cursor: pointer;
+	}
+
+	.field-group textarea:focus {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 3px var(--color-primary-light);
+	}
+
+	.field-group textarea:disabled {
+		accent-color: var(--color-secondary);
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	.field-group input[type="file"] {
+		border: 1px solid var(--color-secondary);
+		padding: var(--padding-small);
+		border-radius: var(--border-radius-small);
+		cursor: pointer;
+	}
+
+	.field-group input[type="file"]:focus {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 3px var(--color-primary-light);
+	}
+
+	.field-group input[type="file"]:disabled {
+		accent-color: var(--color-secondary);
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+	button[type="submit"] {
+		cursor: pointer;
+		display: inline-block;
+        padding: .7rem 1rem;
+        background-color: var(--color-primary);
+        color: var(--color-light);
+        min-width: 150px;
+        text-align: center;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: .8rem;
+	}
+
+	button[type="submit"]:hover {
+		background-color: var(--color-primary-dark);
+	}
+
+	button[type="submit"]:active {
+		background-color: var(--color-primary-light);
+	}
+	
+	/* Table Reset & Base Styles */
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-bottom: var(--margin-large, 2rem);
+		background-color: var(--color-bg, #fff);
+		color: var(--color-text, #222);
+		font-size: inherit;
+	}
+
+	thead {
+		background-color: var(--color-bg-light, #f5f5f5);
+	}
+
+	th, td {
+		padding: var(--padding-small, 0.75rem) var(--padding-medium, 1.25rem);
+		text-align: left;
+		border-bottom: 1px solid var(--color-secondary, #ddd);
+		vertical-align: middle;
+	}
+
+	th {
+		font-weight: 600;
+		color: var(--color-primary, #ad0000);
+		background-color: var(--color-bg-light, #f5f5f5);
+		letter-spacing: 0.01em;
+		font-size: 1.05em;
+	}
+
+	tr:last-child td {
+		border-bottom: none;
+	}
+
+	tbody tr:nth-child(even) {
+		background-color: var(--color-row-alt, #faf9fa);
+	}
+
+	tbody tr:hover {
+		background-color: var(--color-primary-light, #ffe6e7);
+		transition: background 0.15s;
+	}
+
+	caption {
+		caption-side: bottom;
+		color: var(--color-secondary, #666);
+		font-size: 0.96em;
+		padding: var(--padding-small, 0.5rem) 0;
+	}

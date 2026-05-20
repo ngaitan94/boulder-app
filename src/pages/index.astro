@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import BookingHero from '@/components/BookingHero.astro';
+import ServicesMarquee from '@/components/ServicesMarquee.astro';
+import HomeContent from '@/components/HomeContent.astro';
+import { site } from '@/config/site';
+---
+<Layout title={`${site.name} — Escalada, quinchos y valle`} description={site.tagline}>
+  <BookingHero />
+  <ServicesMarquee />
+  <HomeContent />
+</Layout>

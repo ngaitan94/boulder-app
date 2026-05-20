@@ -1,0 +1,83 @@
+---
+interface Props {
+    phone?: string;
+}
+
+const {phone = "56999999999"} = Astro.props;
+---
+
+<div class="whatsapp-button">
+    <a href={`https://wa.me/${phone}`} target="_blank">
+        <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="36"
+        height="36"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        >
+            <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+            <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+        </svg>
+    </a>
+</div>
+
+<style>
+    .whatsapp-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: var(--menu-layer);
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(0);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .whatsapp-button.active {
+        opacity: 1;
+        visibility: visible;
+        transform: scale(1);
+    }
+
+    .whatsapp-button a {
+        width: 3.25rem;
+        height: 3.25rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--color-light);
+        background-color: var(--color-moss);
+        border: none;
+        border-radius: 50%;
+        box-shadow: var(--shadow-soft-sm);
+        padding: 10px;
+        transform: scale(1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .whatsapp-button a:hover {
+        transform: scale(1.08);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .whatsapp-button a svg {
+        width: 100%;
+        height: 100%;
+    }
+</style>
+
+<script>
+    const whatsappButton = document.querySelector('.whatsapp-button') as HTMLDivElement;
+
+    document.addEventListener('DOMContentLoaded', startWhatsappButton);
+
+    function startWhatsappButton() {
+        setTimeout(() => {
+            whatsappButton.classList.add('active');
+        }, 3000); // 3 seconds
+    }
+</script>

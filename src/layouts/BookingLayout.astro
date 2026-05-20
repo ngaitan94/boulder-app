@@ -1,0 +1,19 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  narrow?: boolean;
+}
+
+const { title, description, narrow = true } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="booking-page">
+    <div class:list={['main-wrapper', 'booking-section', { 'booking-section--narrow': narrow }]}>
+      <slot />
+    </div>
+  </div>
+</Layout>

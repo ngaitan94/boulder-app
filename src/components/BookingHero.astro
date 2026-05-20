@@ -1,0 +1,303 @@
+---
+import Button from './Button.astro';
+import { homeImages } from '@/config/home-images';
+---
+
+<section class="booking-hero film-grain">
+  <div class="booking-hero__visual" aria-hidden="true">
+    <img
+      class="booking-hero__photo booking-hero__photo--main"
+      src={homeImages.hero}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <img
+      class="booking-hero__photo booking-hero__photo--accent"
+      src={homeImages.heroAccent}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="booking-hero__scrim"></div>
+  </div>
+  <div class="main-wrapper booking-hero__inner">
+    <div class="booking-hero__content">
+      <div class="booking-hero__meta">
+        <span class="booking-hero__eyebrow">Escalada · Quinchos · Kayak · Yoga</span>
+        <span class="grade-badge grade-badge--orange">V0 — V8+</span>
+      </div>
+      <h1>Sube al muro.<br />Reserva tu bloque.</h1>
+      <p>
+        Centro de escalada en el valle: reserva tu bloque en el muro y suma quinchos, kayaks o yoga para armar el día
+        completo en un solo lugar.
+      </p>
+      <div class="booking-hero__actions">
+        <Button href="/reservar" size="lg">Reservar bloque</Button>
+        <Button href="/mis-reservas" variant="secondary" size="lg">Mis reservas</Button>
+      </div>
+      <ul class="booking-hero__stats">
+        <li><strong>Escalada</strong><span>Boulder y sesiones guiadas</span></li>
+        <li><strong>Quinchos</strong><span>Pérgolas y picnic</span></li>
+        <li><strong>Valle</strong><span>Kayak y yoga al aire libre</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .booking-hero {
+    position: relative;
+    display: grid;
+    align-items: stretch;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--color-text-light);
+    overflow: hidden;
+    background: var(--color-secondary);
+  }
+
+  .booking-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: -5%;
+    right: -5%;
+    height: clamp(2.5rem, 6vw, 4rem);
+    background: var(--color-background);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .booking-hero__visual {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .booking-hero__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(1.12);
+  }
+
+  .booking-hero__photo--main {
+    object-position: 55% 35%;
+  }
+
+  .booking-hero__photo--accent {
+    width: min(38%, 20rem);
+    height: 52%;
+    top: auto;
+    right: clamp(0.5rem, 3vw, 2rem);
+    bottom: clamp(2.5rem, 8vh, 4rem);
+    left: auto;
+    object-fit: cover;
+    object-position: center;
+    border: none;
+    border-radius: var(--shape-blob-b);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .booking-hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(100deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.72) 38%, rgba(0, 0, 0, 0.2) 62%, transparent 78%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, transparent 45%);
+  }
+
+  .booking-hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: clamp(2.5rem, 6vh, 4.5rem) 0;
+  }
+
+  .booking-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-medium);
+    max-width: 36rem;
+    padding-block: 0.5rem;
+  }
+
+  .booking-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-medium);
+  }
+
+  .booking-hero__eyebrow {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--font-label);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--color-light);
+    border: none;
+    border-radius: var(--border-radius-pill);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+  }
+
+  .booking-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    font-weight: 400;
+    color: var(--color-light);
+    line-height: 0.92;
+    text-wrap: balance;
+    letter-spacing: 0.03em;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+  }
+
+  .booking-hero p {
+    font-size: clamp(1rem, 2.2vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.7;
+    max-width: 32rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .booking-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-medium);
+    margin-top: var(--gap-small);
+  }
+
+  .booking-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-medium);
+    margin-top: var(--gap-large);
+    padding-top: var(--gap-large);
+    border-top: var(--border-width) solid rgba(255, 255, 255, 0.2);
+    list-style: none;
+  }
+
+  .booking-hero__stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding-left: 0.65rem;
+    border-left: 4px solid var(--color-primary);
+  }
+
+  .booking-hero__stats li:nth-child(2) {
+    border-left-color: var(--color-success);
+  }
+
+  .booking-hero__stats li:nth-child(3) {
+    border-left-color: var(--color-accent-gold);
+  }
+
+  .booking-hero__stats strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--color-light);
+    letter-spacing: 0.06em;
+  }
+
+  .booking-hero__stats span {
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    opacity: 0.75;
+  }
+
+  @media (max-width: 768px) {
+    .booking-hero__inner {
+      align-items: flex-end;
+      padding-top: clamp(1.25rem, 3vh, 2rem);
+      padding-bottom: clamp(2.5rem, 6vh, 3.5rem);
+    }
+
+    .booking-hero__content {
+      max-width: 100%;
+    }
+
+    .booking-hero__scrim {
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 28%),
+        linear-gradient(100deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.75) 45%, rgba(0, 0, 0, 0.35) 72%, transparent 88%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.65) 0%, transparent 50%);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .booking-hero {
+      min-height: min(100vh, 100dvh);
+    }
+
+    .booking-hero__photo--accent {
+      display: none;
+    }
+
+    .booking-hero__meta {
+      gap: var(--gap-small);
+    }
+
+    .booking-hero__meta .grade-badge {
+      display: none;
+    }
+
+    .booking-hero__eyebrow {
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 0.7rem;
+    }
+
+    .booking-hero h1 {
+      font-size: clamp(2.15rem, 10.5vw, 3rem);
+      line-height: 0.95;
+    }
+
+    .booking-hero p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .booking-hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .booking-hero__actions .btn {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .booking-hero__stats {
+      display: none;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .booking-hero h1 {
+      font-size: clamp(1.95rem, 9.5vw, 2.5rem);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .booking-hero__content {
+      max-width: 42rem;
+    }
+  }
+</style>

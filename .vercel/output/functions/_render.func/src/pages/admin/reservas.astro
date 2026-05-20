@@ -1,0 +1,41 @@
+---
+import Layout from '@/layouts/Layout.astro';
+const today = new Date().toISOString().slice(0, 10);
+---
+<Layout title="Admin — Reservas">
+  <section class="main-wrapper booking-section">
+    <h1>Reservas del día</h1>
+    <div class="booking-toolbar">
+      <div>
+        <label for="admin-date">Fecha</label>
+        <input type="date" id="admin-date" value={today} />
+      </div>
+      <button type="button" class="btn-submit" id="load-bookings">Cargar</button>
+    </div>
+    <div class="booking-card admin-table-wrap">
+      <table class="admin-table" id="bookings-table">
+        <thead>
+          <tr><th>Hora</th><th>Actividad</th><th>Contacto</th><th>Tipo</th><th>Estado</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</Layout>
+<script is:inline>
+  async function load() {
+    const date = document.getElementById('admin-date').value;
+    const tbody = document.querySelector('#bookings-table tbody');
+    tbody.innerHTML = '<tr><td colspan="5">Cargando…</td></tr>';
+    const res = await fetch('/api/admin/bookings?date=' + date);
+    const { bookings } = await res.json();
+    tbody.innerHTML = bookings.map(b => {
+      const st = b.status === 'confirmed' ? 'confirmed' : 'cancelled';
+      return '<tr><td>' + new Date(b.starts_at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}) +
+        '</td><td>' + b.activity_name + '</td><td>' + b.contact_name + '<br><small>' + b.contact_email + '</small></td><td>' +
+        b.booking_type + '</td><td><span class="status-badge ' + st + '">' + b.status + '</span></td></tr>';
+    }).join('') || '<tr><td colspan="5">Sin reservas este día</td></tr>';
+  }
+  document.getElementById('load-bookings').addEventListener('click', load);
+  load();
+</script>

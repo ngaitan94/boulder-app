@@ -1,0 +1,218 @@
+/* ═══════════════════════════════════════════════════════════
+   Responsive — móvil y tablet (cargar al final del layout)
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding-y: 2rem;
+    --padding-large: 1.15rem;
+    --gap-xlarge: 2rem;
+    --gap-large: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --section-padding-y: 1.5rem;
+    --padding-large: 1rem;
+    --gap-xlarge: 1.5rem;
+    --gap-medium: 0.85rem;
+  }
+
+  /* Mantener 16px base — style.css lo reducía demasiado */
+  body {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Contenedor — márgenes y safe area (notch / home indicator) */
+@media (max-width: 768px) {
+  .main-wrapper {
+    padding-left: max(var(--padding-medium), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--padding-medium), env(safe-area-inset-right, 0px));
+  }
+}
+
+.booking-page,
+.booking-section,
+.home-content {
+  overflow-x: clip;
+}
+
+/* Grids de tarjetas */
+@media (max-width: 768px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap-large);
+    margin-top: var(--gap-large);
+  }
+}
+
+/* ─── Flujo de reserva ─── */
+@media (max-width: 768px) {
+  .booking-page-header {
+    margin-bottom: var(--gap-large);
+  }
+
+  .booking-card {
+    padding: var(--padding-medium);
+    border-radius: var(--border-radius);
+  }
+
+  .booking-card h2 {
+    font-size: var(--font-size-large);
+  }
+}
+
+@media (max-width: 560px) {
+  .choice-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .choice-chip {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .booking-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .booking-toolbar input[type="date"],
+  .booking-toolbar input[type="text"],
+  .booking-toolbar input[type="password"] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lookup-card .lookup-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lookup-actions,
+  .booking-detail .actions,
+  .booking-msg .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lookup-actions .btn-submit,
+  .booking-detail .actions .btn-submit,
+  .booking-msg .actions .btn-submit,
+  .booking-detail .actions .btn,
+  .booking-msg .actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Progreso: scroll horizontal en pantallas estrechas */
+@media (max-width: 520px) {
+  .booking-progress {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    margin-bottom: var(--gap-large);
+    padding-bottom: 0.35rem;
+  }
+
+  .booking-progress li {
+    flex: 0 0 4.5rem;
+    scroll-snap-align: center;
+    font-size: 0.52rem;
+    letter-spacing: 0.02em;
+    padding-top: 2rem;
+  }
+
+  .booking-progress li:not(:last-child)::after {
+    width: calc(100% - 1.5rem);
+    left: calc(50% + 0.85rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .booking-progress li {
+    flex-basis: 3.75rem;
+    font-size: 0;
+  }
+
+  .booking-progress li.active {
+    font-size: 0.5rem;
+  }
+}
+
+/* Franjas horarias */
+@media (max-width: 400px) {
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap-small);
+  }
+
+  .slot-btn {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Botones — ancho completo en móvil cuando conviene */
+@media (max-width: 560px) {
+  .btn:not(.header .navbar .list .link--cta),
+  .booking-section .btn-submit {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .home-sessions .feature-card__body .btn {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* ─── Inicio ─── */
+@media (max-width: 768px) {
+  .home-band {
+    padding-block: var(--section-padding-y);
+  }
+
+  .home-head {
+    margin-bottom: var(--gap-large);
+  }
+}
+
+@media (max-width: 400px) {
+  .home-pills {
+    gap: 0.35rem;
+  }
+}
+
+/* ─── UI flotante ─── */
+@media (max-width: 768px) {
+  .socialbar {
+    display: none !important;
+  }
+
+  .whatsapp-button {
+    bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Admin — tabla en pantalla pequeña */
+@media (max-width: 768px) {
+  .admin-table-wrap {
+    margin-inline: calc(-1 * var(--padding-medium));
+    padding-inline: var(--padding-medium);
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}

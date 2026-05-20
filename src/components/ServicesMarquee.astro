@@ -1,0 +1,31 @@
+---
+import { homeServices } from '@/config/home-content';
+
+const items = homeServices.map(({ title, highlight, tape }) => ({
+  title,
+  highlight,
+  tape,
+}));
+const loop = [...items, ...items];
+---
+
+<section class="services-marquee" aria-label="Servicios del centro">
+  <div class="services-marquee__viewport">
+    <ul class="services-marquee__track">
+      {
+        loop.map(({ title, highlight, tape }, i) => (
+          <li
+            class="services-marquee__item"
+            data-tape={tape}
+            {...(i >= items.length ? { 'aria-hidden': 'true' as const } : {})}
+          >
+            <span class="services-marquee__dot" aria-hidden="true" />
+            <span class="services-marquee__title">{title}</span>
+            <span class="services-marquee__sep" aria-hidden="true">·</span>
+            <span class="services-marquee__highlight">{highlight}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

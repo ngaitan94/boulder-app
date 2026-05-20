@@ -1,0 +1,52 @@
+---
+import BookingLayout from '@/layouts/BookingLayout.astro';
+import Button from '@/components/Button.astro';
+import { getBookingByToken } from '@/lib/booking/service';
+
+const token = Astro.url.searchParams.get('token') ?? '';
+const raw = token ? await getBookingByToken(token) : null;
+const data = raw as {
+  booking: { contact_name: string; contact_email: string };
+  slot: { activity_name: string; starts_at: string };
+  participants: { full_name: string }[];
+} | null;
+---
+<BookingLayout title="Reserva confirmada" description="Confirmación de reserva">
+  {data ? (
+    <>
+      <div class="booking-msg success">
+        <h1>¡Reserva confirmada!</h1>
+        <p>Guarda el código de abajo. Lo necesitarás para consultar o cancelar tu reserva en cualquier momento.</p>
+      </div>
+      <div class="booking-card booking-detail">
+        <h2>Detalle de la reserva</h2>
+        <p><strong>Actividad:</strong> {data.slot?.activity_name}</p>
+        <p><strong>Fecha:</strong> {new Date(data.slot?.starts_at).toLocaleString('es-CL', { dateStyle: 'full', timeStyle: 'short' })}</p>
+        <p><strong>Contacto:</strong> {data.booking.contact_name} · {data.booking.contact_email}</p>
+        {data.participants?.length > 0 && (
+          <>
+            <h3>Participantes</h3>
+            <ul>
+              {data.participants.map((p) => <li>{p.full_name}</li>)}
+            </ul>
+          </>
+        )}
+        <p><strong>Código de reserva</strong></p>
+        <code>{token}</code>
+        <div class="actions">
+          <Button href={`/mis-reservas?token=${encodeURIComponent(token)}`}>Ver en Mis reservas</Button>
+          <Button href="/reservar" variant="outline">Nueva reserva</Button>
+        </div>
+      </div>
+    </>
+  ) : (
+    <div class="booking-msg error">
+      <h1>Reserva no encontrada</h1>
+      <p>El enlace no es válido o la reserva ya no existe. Comprueba el código o haz una nueva reserva.</p>
+      <div class="actions">
+        <Button href="/reservar">Hacer una reserva</Button>
+        <Button href="/mis-reservas" variant="outline">Buscar con código</Button>
+      </div>
+    </div>
+  )}
+</BookingLayout>

@@ -1,0 +1,119 @@
+---
+import SocialLinks from './SocialLinks.astro';
+---
+
+<aside class="socialbar" aria-label="Redes sociales">
+    <SocialLinks size={32} />
+</aside>
+
+<style>
+    /* Masa vertical: borde derecho pegado al viewport, fractura a la izquierda */
+    .socialbar {
+        --clip-socialbar: polygon(
+            0% 5%,
+            12% 1%,
+            26% 9%,
+            42% 3%,
+            56% 11%,
+            72% 4%,
+            86% 12%,
+            100% 6%,
+            100% 94%,
+            86% 88%,
+            72% 96%,
+            56% 89%,
+            42% 97%,
+            26% 91%,
+            12% 99%,
+            0% 95%
+        );
+        position: fixed;
+        top: 50%;
+        right: 0;
+        z-index: var(--deco-layer);
+        padding: 1rem 0.65rem 1rem 1.15rem;
+        background-color: var(--color-slate);
+        border: none;
+        border-radius: 36% 6% 38% 8% / 52% 10% 48% 12%;
+        clip-path: var(--clip-socialbar);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        isolation: isolate;
+        box-shadow:
+            inset 0 -6px 0 rgba(0, 0, 0, 0.22),
+            inset 3px 2px 0 rgba(255, 255, 255, 0.1),
+            inset -2px -1px 0 rgba(0, 0, 0, 0.1),
+            -10px 4px 26px rgba(0, 0, 0, 0.2),
+            0 14px 32px rgba(0, 0, 0, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-50%) translateX(calc(100% + 1.25rem)) rotate(-1.1deg);
+        transition:
+            transform 0.55s cubic-bezier(0.22, 1.08, 0.36, 1),
+            opacity 0.4s ease,
+            visibility 0.4s ease,
+            box-shadow 0.35s ease;
+    }
+
+    .socialbar::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: inherit;
+        clip-path: inherit;
+        background:
+            linear-gradient(118deg, rgba(255, 255, 255, 0.14) 0%, transparent 40%),
+            linear-gradient(298deg, rgba(0, 0, 0, 0.16) 0%, transparent 46%),
+            radial-gradient(ellipse 45% 38% at 22% 28%, rgba(255, 255, 255, 0.09), transparent 72%);
+        opacity: 0.95;
+    }
+
+    .socialbar.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(-50%) translateX(0) rotate(-1.1deg);
+        box-shadow:
+            inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+            inset 3px 2px 0 rgba(255, 255, 255, 0.12),
+            inset -2px -1px 0 rgba(0, 0, 0, 0.08),
+            -6px 6px 22px rgba(0, 0, 0, 0.18),
+            0 16px 34px rgba(0, 0, 0, 0.14);
+    }
+
+    .socialbar :global(.social-links) {
+        flex-direction: column;
+        gap: 0.65rem;
+        color: var(--color-light);
+    }
+
+    .socialbar :global(.social-links a) {
+        padding: 0.2rem;
+        border-radius: var(--shape-rock-sm-b);
+        transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .socialbar :global(.social-links a:hover) {
+        opacity: 1;
+        transform: scale(1.12) rotate(2deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .socialbar {
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+            transform: translateY(-50%) translateX(100%);
+        }
+
+        .socialbar.active {
+            transform: translateY(-50%) translateX(0);
+        }
+    }
+</style>
+
+<script>
+    const socialbar = document.querySelector('.socialbar');
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => socialbar?.classList.add('active'), 2000);
+    });
+</script>

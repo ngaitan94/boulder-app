@@ -1,0 +1,58 @@
+---
+import { homeImages } from '@/config/home-images';
+import { homeGallery } from '@/config/home-content';
+
+import 'swiper/css';
+import 'swiper/css/pagination';
+
+/** Hero + miniaturas → slides del carrusel móvil */
+const campusSlides = [
+  { src: homeImages.mosaic.d.src, alt: homeImages.mosaic.d.alt },
+  ...homeGallery.map((img) => ({ src: img.src, alt: img.alt })),
+];
+---
+
+<div class="home-campus__visual">
+  <div class="home-campus__layout home-campus__layout--desktop">
+    <figure class="photo-frame shape-soft home-campus__hero">
+      <img
+        src={homeImages.mosaic.d.src}
+        alt={homeImages.mosaic.d.alt}
+        width="960"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+    <div class="home-campus__thumbs">
+      {homeGallery.map((img) => (
+        <figure class="photo-frame shape-soft">
+          <img src={img.src} alt={img.alt} width="400" height="300" loading="lazy" decoding="async" />
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <div
+    class="home-campus__layout home-campus__layout--carousel swiper home-campus-swiper"
+    id="home-campus-swiper"
+    data-slide-count={campusSlides.length}
+    aria-roledescription="carousel"
+    aria-label="Galería del campus"
+  >
+    <div class="swiper-wrapper">
+      {campusSlides.map((slide) => (
+        <div class="swiper-slide">
+          <figure class="photo-frame shape-soft home-campus-swiper__slide">
+            <img src={slide.src} alt={slide.alt} width="960" height="640" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      ))}
+    </div>
+    <div class="swiper-pagination home-campus-swiper__pagination"></div>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/home-campus-swiper';
+</script>

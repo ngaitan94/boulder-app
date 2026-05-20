@@ -1,0 +1,175 @@
+---
+import Button from './Button.astro';
+import HomeCampusVisual from './HomeCampusVisual.astro';
+import { site } from '@/config/site';
+import {
+  homeActivities,
+  homeCampusPoints,
+  homeServices,
+  homeSteps,
+} from '@/config/home-content';
+---
+
+<div class="home-content">
+  <section class="home-band home-band--services" aria-labelledby="home-services-title">
+    <div class="main-wrapper">
+      <header class="home-head">
+        <span class="grade-badge grade-badge--orange">Servicios</span>
+        <h2 id="home-services-title">Escalada en el centro del valle</h2>
+        <p class="page-intro">
+          El muro y las sesiones guiadas son el corazón del campus. Además puedes arrendar quinchos, salir en kayak por
+          el río y sumarte a clases de yoga al aire libre.
+        </p>
+      </header>
+
+      <ul class="feature-grid home-services">
+        {homeServices.map(({ tag, tape, title, highlight, text, image, cta, href }) => (
+          <li class:list={['feature-card', 'route-tape', `route-tape--${tape}`]}>
+            <div class="feature-card__media photo-frame shape-soft">
+              <img src={image.src} alt={image.alt} width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="feature-card__body">
+              <span class="home-tag">{tag}</span>
+              <h3>{title}</h3>
+              <p class="home-service-highlight">{highlight}</p>
+              <p>{text}</p>
+              <Button href={href} variant={href === '/reservar' ? 'outline' : 'secondary'} size="md">
+                {cta}
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-band home-band--sessions" aria-labelledby="home-activities-title">
+    <div class="main-wrapper">
+      <header class="home-head">
+        <span class="grade-badge grade-badge--orange">Escalada</span>
+        <h2 id="home-activities-title">Sesiones con reserva online</h2>
+        <p class="page-intro">
+          Tres formatos en el muro: adultos, menores con tutor y familia. Franjas de mañana y tarde con cupo al día.
+        </p>
+      </header>
+
+      <ul class="feature-grid home-sessions">
+        {homeActivities.map(({ tag, tape, title, duration, ages, capacity, text, image, cta }) => (
+          <li class:list={['feature-card', 'route-tape', `route-tape--${tape}`]}>
+            <div class="feature-card__media photo-frame shape-soft">
+              <img src={image.src} alt={image.alt} width="640" height="400" loading="lazy" decoding="async" />
+            </div>
+            <div class="feature-card__body">
+              <span class="home-tag">{tag}</span>
+              <h3>{title}</h3>
+              <div class="home-pills" aria-label="Detalles de la sesión">
+                <span class="home-pill home-pill--accent">{duration}</span>
+                <span class="home-pill">{ages}</span>
+                <span class="home-pill">{capacity}</span>
+              </div>
+              <p>{text}</p>
+              <Button href="/reservar" variant="outline" size="md">
+                {cta}
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="home-band home-band--campus" aria-labelledby="home-campus-title">
+    <div class="main-wrapper home-campus">
+      <div class="home-campus__text">
+        <header class="home-head">
+          <span class="grade-badge">El campus</span>
+          <h2 id="home-campus-title">Más que un muro</h2>
+          <p class="page-intro">
+            Campus rural con escalada como eje: muro de boulder, quinchos junto al río, salidas en kayak y yoga en
+            espacios abiertos para completar el día.
+          </p>
+        </header>
+
+        <ul class="home-stats">
+          {homeCampusPoints.map(({ label, value }, i) => (
+            <li class:list={[`home-stats__item`, `home-stats__item--${i + 1}`]}>
+              <strong>{label}</strong>
+              <span>{value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <HomeCampusVisual />
+    </div>
+  </section>
+
+  <section class="home-band home-band--flow" aria-labelledby="home-steps-title">
+    <div class="main-wrapper">
+      <header class="home-head home-head--center">
+        <span class="grade-badge grade-badge--orange">Reserva online</span>
+        <h2 id="home-steps-title">Tres pasos y listo</h2>
+        <p class="page-intro">
+          Mismo flujo para adultos, menores con tutor y familias. Confirmación al momento y código de acceso después.
+        </p>
+      </header>
+
+      <ol class="home-flow">
+        {homeSteps.map(({ title, text }, i) => (
+          <li class="home-flow__step">
+            <span class="home-flow__num" aria-hidden="true">{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="home-band home-band--visit" aria-labelledby="home-visit-title">
+    <div class="main-wrapper">
+      <div class="booking-card home-visit-card">
+        <header class="home-visit-card__head">
+          <span class="grade-badge grade-badge--orange">Visítanos</span>
+          <h2 id="home-visit-title">Planifica tu día en el valle</h2>
+        </header>
+        <dl class="home-visit-grid">
+          <div>
+            <dt>Horario</dt>
+            <dd>{site.hours}</dd>
+          </div>
+          <div>
+            <dt>Dirección</dt>
+            <dd>
+              <a href={`https://maps.google.com/?q=${encodeURIComponent(site.address)}`} target="_blank" rel="noopener noreferrer">
+                {site.address}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Contacto</dt>
+            <dd>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <br />
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>
+            </dd>
+          </div>
+        </dl>
+        <p class="home-visit-card__note">
+          Franjas de mañana y tarde, lunes a sábado. Domingo cerrado salvo eventos publicados.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-band home-band--cta" aria-labelledby="home-cta-title">
+    <div class="main-wrapper home-cta">
+      <h2 id="home-cta-title">¿Listo para el primer bloque?</h2>
+      <p class="page-intro">Reserva en minutos o recupera tu código si ya tienes sesión confirmada.</p>
+      <div class="home-cta__actions">
+        <Button href="/reservar" size="lg">Reservar bloque</Button>
+        <Button href="/mis-reservas" variant="outline" size="lg">Mis reservas</Button>
+      </div>
+    </div>
+  </section>
+</div>
