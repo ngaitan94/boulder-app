@@ -176,38 +176,66 @@ const activities = await listActivities();
     });
   }
 
-  function renderParticipants() {
-    const isMinor = document.querySelector('input[name="booking_type"]:checked').value === 'minor';
-    const list = document.getElementById('participants-list');
-    if (!list.children.length) addParticipantRow(isMinor);
+  function getBookingType() {
+    return document.querySelector('input[name="booking_type"]:checked').value;
   }
 
-  function addParticipantRow(isMinor) {
+  function updateParticipantRemoveButtons() {
+    const rows = document.querySelectorAll('.participant-row');
+    const canRemove = rows.length > 1;
+    rows.forEach((row, i) => {
+      const btn = row.querySelector('.participant-remove');
+      if (btn) {
+        btn.classList.toggle('hide', !canRemove);
+        btn.disabled = !canRemove;
+        row.querySelector('.participant-row__title').textContent =
+          'Participante ' + (i + 1);
+      }
+    });
+  }
+
+  function renderParticipants() {
     const list = document.getElementById('participants-list');
+    if (!list.children.length) addParticipantRow();
+    updateParticipantRemoveButtons();
+  }
+
+  function addParticipantRow() {
+    const list = document.getElementById('participants-list');
+    const index = list.children.length + 1;
     const div = document.createElement('div');
     div.className = 'participant-row';
     div.innerHTML = `
-      <label>Nombre *</label><input type="text" class="p-name" required />
+      <div class="participant-row__header">
+        <span class="participant-row__title">Participante ${index}</span>
+        <button type="button" class="participant-remove btn-submit secondary" aria-label="Eliminar participante">Quitar</button>
+      </div>
+      <label>Nombre *</label><input type="text" class="p-name" required autocomplete="name" />
       <label>Fecha nacimiento</label><input type="date" class="p-birth" />
-      <label class="consent-label"><input type="checkbox" class="p-minor" ${isMinor ? 'checked' : ''} /> Es menor</label>
     `;
+    div.querySelector('.participant-remove').addEventListener('click', () => {
+      if (list.children.length <= 1) return;
+      div.remove();
+      updateParticipantRemoveButtons();
+    });
     list.appendChild(div);
+    updateParticipantRemoveButtons();
   }
 
   document.getElementById('add-participant').addEventListener('click', () => {
-    const isMinor = document.querySelector('input[name="booking_type"]:checked').value === 'minor';
-    addParticipantRow(isMinor);
+    addParticipantRow();
   });
 
   document.getElementById('booking-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     hideErr();
     if (!selectedSlotId) { showErr('Selecciona una franja horaria'); return; }
-    const booking_type = document.querySelector('input[name="booking_type"]:checked').value;
+    const booking_type = getBookingType();
+    const isMinorBooking = booking_type === 'minor';
     const participants = [...document.querySelectorAll('.participant-row')].map((row) => ({
-      full_name: row.querySelector('.p-name').value,
+      full_name: row.querySelector('.p-name').value.trim(),
       birth_date: row.querySelector('.p-birth').value || undefined,
-      is_minor: row.querySelector('.p-minor').checked,
+      is_minor: isMinorBooking,
     }));
     const body = {
       time_slot_id: selectedSlotId,
